@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 
 @RestController
-@RequestMapping("/api/v1/Evento")
+@RequestMapping("/api/v1/evento")
 public class EventoController {
     @Autowired
     private EventoService eventoService;
