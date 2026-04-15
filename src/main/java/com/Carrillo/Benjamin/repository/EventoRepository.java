@@ -18,13 +18,36 @@ public class EventoRepository {
     public Evento guardarEvento(Evento evento){
         listaEventos.add(evento);
         return evento;
-
-    public Evento buscarByNombre(String nombre){
+    }
+    public Evento buscarById(int id){
             for(Evento evento: listaEventos){
-                if(evento.getNombreEvento().equals(nombre))
+                if(evento.getId()==(id)){
                     return evento;
             }
         }
         return null;
+    }
+
+    public Evento modEvento(int id, Evento evento){
+        Evento buscado = buscarById(id);
+        if (buscado != null) {
+            buscado.setId(evento.getId());
+            buscado.setNombreEvento(evento.getNombreEvento());
+            buscado.setTipoEvento(evento.getTipoEvento());
+            buscado.setFechaEvento(evento.getFechaEvento());
+            buscado.setUbicacionEvento(evento.getUbicacionEvento());
+            buscado.setCantidadParticipantes(evento.getCantidadParticipantes());
+            return buscado;
+        }
+        return null;
+    }
+
+    public boolean eliminar(int id){
+        Evento kill = buscarById(id);
+        if (kill != null) {
+            listaEventos.remove(kill);
+            return true;
+        }
+        return false;
     }
 }

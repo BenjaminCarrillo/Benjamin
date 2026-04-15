@@ -21,7 +21,18 @@ public class EventoService {
         return eventoRepository.guardarEvento(evento);
     }
 
-    public Evento buscarEvento(String nombre){
-        return eventoRepository.;
+    public Evento buscarID(int id){
+        return eventoRepository.buscarById(id);
+    }
+
+    public Evento modEvento(int id, Evento evento){
+        return eventoRepository.modEvento(id, evento);
+    }
+
+    public String killEvento(int id){
+        if (eventoRepository.eliminar(id)) {
+            return "Eliminado";
+        }
+        return "No se pudo Eliminar";
     }
 }
